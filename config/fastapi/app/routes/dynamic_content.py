@@ -1,12 +1,11 @@
-from difflib import diff_bytes
-
+import os
 from fastapi import APIRouter
 from sqlalchemy import create_engine, text
-import os
+from app.routes.config import db_connection
 
-db_name=os.getenv('PSTGRES_DB')
-db_user=os.getenv('POSTGRES_USER')
-db_password=os.getenv('POSTGRES_PASSWORD')
+# db_name=os.getenv('PSTGRES_DB')
+# db_user=os.getenv('POSTGRES_USER')
+# db_password=os.getenv('POSTGRES_PASSWORD')
 
 router_get_users_from_database = APIRouter()
 

@@ -6,6 +6,7 @@ LABEL authors='Natalia'
 RUN apt-get update && \
     apt-get install -y --no-install-recommends build-essential libpq-dev && \
     rm -rf /var/lib/apt/lists/*
+
 #Zaktualizuj listę pakietów, zainstaluj narzędzia do kompilacji, a następnie usuń zbędne pliki.
 #RUN – wykonuje polecenie podczas budowania obrazu.
 #apt-get update – aktualizuje listę dostępnych pakietów systemowych. Nie aktualizuje jeszcze samych programów.
