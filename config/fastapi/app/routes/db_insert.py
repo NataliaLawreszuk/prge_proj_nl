@@ -1,16 +1,28 @@
 from fastapi import APIRouter
-from slqalchemy import create_engine, text
-
-from config import db_connection
+from slqalchemy import text
+from pydantic import BaseModel
+from .config import db_connection
 
 router_insert = APIRouter()
 
+class UserData(BaseModel):
+    name: str
+    posts: int
+    location: str
+
 @router_insert.post("/insert_user")
-async def insert_user():
+async def insert_user(user:UserData):
     try:
+
+        params = {
+            "name": user.name,
+            "posts": user.posts,
+            "location": user.location
+        }
+
         sql_query = text('''
             INSERT INTO users (name, posts, location)
-            VALUES ('John Doe', 12, 'Warszawa')
+            VALUES (:name, :posts, :location)
             ''')
 
 
@@ -20,4 +32,6 @@ async def insert_user():
             print(result)
 
     except Exception as e:
-        result {"error": str(e)}
+        return {"error": str(e)}
+
+    return {"message": "OK"}
