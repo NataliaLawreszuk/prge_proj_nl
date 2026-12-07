@@ -1,16 +1,15 @@
-import os
-from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
 
-db_connection = create_engine(
-    URL.create(
-        "postgresql+psycopg2",
-        username=os.getenv("POSTGRES_USER"),
-        password=os.getenv("POSTGRES_PASSWORD"),
-        host="postgis",
-        port=5432,
-        database=os.getenv("POSTGRES_DB"),
-    )
-)
+from fastapi import FastAPI
+
+from app.routes.static_content import router_get_users
+from app.routes.dynamic_content import router_get_users_from_database
+from app.routes.db_insert import router_insert
+
+app = FastAPI()
+
+app.include_router(router_get_users, prefix="/app")
+app.include_router(router_get_users_from_database, prefix="/app")
+app.include_router(router_insert, prefix="/app")
+
 
 
