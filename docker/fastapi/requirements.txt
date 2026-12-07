@@ -2,8 +2,6 @@ fastapi
 uvicorn
 sqlalchemy
 geoalchemy2
-psycopg2-binary
 pandas
 geopandas
-requests
-beautifulsoup4
+psycopg2-binary

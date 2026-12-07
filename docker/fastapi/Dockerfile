@@ -3,7 +3,10 @@ FROM python:3.11-slim
 
 LABEL authors='Natalia'
 
-RUN apt-get update && apt-get install -y build-essential && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends build-essential libpq-dev && \
+    rm -rf /var/lib/apt/lists/*
+
 #Zaktualizuj listę pakietów, zainstaluj narzędzia do kompilacji, a następnie usuń zbędne pliki.
 #RUN – wykonuje polecenie podczas budowania obrazu.
 #apt-get update – aktualizuje listę dostępnych pakietów systemowych. Nie aktualizuje jeszcze samych programów.
@@ -26,7 +29,7 @@ COPY ./docker/fastapi/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 #pip – menedżer pakietów Pythona.
 #--no-cache-dir – nie zapisuj pamięci podręcznej pobranych pakietów.
-#-r requirements.txt – odczytaj listę pakietów z pliku.
+#-r requirements.txt – odczytaj listę pakietów z pliku.#
 
 
 COPY config/fastapi /app
