@@ -68,15 +68,16 @@ services: #definicje usług które mają tworzyć projekt
     container_name: 'node_prge'
     volumes:
       - ../config/node/frontend/src:/app/src
-      - ../comfig/node/frontend/package.json:/app/package.json
-      - ../comfig/node/frontend/package-lock.json:/app/package-lock.json
+      - ../config/node/frontend/package.json:/app/package.json
+      - ../config/node/frontend/package-lock.json:/app/package-lock.json
     ports:
-      - 3000:3000
+      - "3000:3000"
     environment:
       - CHOKIDAR_USEPOLLING=true
-      - WATCHPACK_POOLING=true
+      - WATCHPACK_POLLING=true
 
-volumes: #deklaracja zasobu
+
+volumes:
   postgis-data:
 
 
