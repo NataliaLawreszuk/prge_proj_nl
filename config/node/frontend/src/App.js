@@ -5,23 +5,24 @@ import Services from "./pages/Services";
 import Map from "./pages/Map";
 import NewUser from "./pages/NewUser";
 import ListOfItems from "./pages/ListOfItems";
+import routes from "./routes/Router";
 
 
 function App() {
   return (
     <div className="App">
-      {/*<RouterProvider router={routers}/>*/}
-      <Home/>
+      {<RouterProvider router={routes}/>}
+      {/*<Home/>*/}
 
-      <Map/>
+      {/*<Map/>*/}
 
-      <Services/>
+      {/*<Services/>*/}
 
-      <NewUser/>
+      {/*<NewUser/>*/}
 
-      <ListOfItems/>
+      {/*<ListOfItems/>*/}
 
-      <About/>
+      {/*<About/>*/}
 
 
     </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 
-function Map(props) {
+function Map() {
     return (
         <div>
             Tu będzie mapa
