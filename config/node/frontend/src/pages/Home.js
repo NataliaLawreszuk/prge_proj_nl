@@ -1,11 +1,16 @@
-import React from 'react';
+import React from 'react'
+import { Button } from '@mui/material'
+import { Link } from 'react-router-dom'
+import './Home.css'
 
-function Home(){
+function Home() {
     return (
-        <div>
-            TO JEST STRONA GŁÓWNA
+        <div className="home">
+            <h1>Geoportal</h1>
+            <h2>Geoportal tematyczny poświęcony tematyce geograficznej</h2>
+            <Button component={Link} to="/services">Start</Button>
         </div>
     )
 }
 
-export default Home;
+export default Home

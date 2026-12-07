@@ -1,3 +1,9 @@
+*{
+  margin: 0;
+}
+
+/*scss pattern */
+
 .App {
   text-align: center;
 }
