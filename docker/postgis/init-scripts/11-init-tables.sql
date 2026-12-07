@@ -1,0 +1,12 @@
+create table users
+(
+    id       smallserial
+        constraint users_pk
+            primary key,
+    name     text,
+    posts    integer,
+    location text
+);
+
+alter table users
+    owner to prge;
