@@ -6,11 +6,12 @@ import Map from "./pages/Map";
 import NewUser from "./pages/NewUser";
 import ListOfItems from "./pages/ListOfItems";
 import routes from "./routes/Router";
+import './styles/style.scss'
 
 
 function App() {
   return (
-    <div className="App">
+    <div className="app">
       {<RouterProvider router={routes}/>}
       {/*<Home/>*/}
 
