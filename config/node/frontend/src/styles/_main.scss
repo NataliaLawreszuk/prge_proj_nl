@@ -1,0 +1,9 @@
+.app {
+  background-color: $background_color;
+  color: $secondary_color;
+  height: 100vh;
+
+  @include flex-center;
+
+}
+

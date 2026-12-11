@@ -1,1 +1,9 @@
-@import "./main.scss";
+//variables
+
+@import "_variables.scss";
+
+//snipets  with
+
+@import "_mixins.scss";
+
+@import "_main.scss";
