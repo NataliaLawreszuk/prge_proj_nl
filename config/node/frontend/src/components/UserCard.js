@@ -56,11 +56,6 @@ export default function OutlinedCard({id, name, location, posts}) {
                   Opublikował
               </Typography>
               <Typography sx={{ color: 'text.secondary', mb: 1.5 }}>{posts} postów</Typography>
-              <Typography variant="body2">
-                  well meaning and kindly.
-                  <br />
-                  {'"a benevolent smile"'}
-      </Typography>
     </CardContent>
       </Card>
     </Box>
