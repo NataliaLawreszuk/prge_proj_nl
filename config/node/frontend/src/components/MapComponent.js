@@ -5,6 +5,7 @@ import View from "ol/View";
 import OSM from 'ol/source/OSM';
 import {useGeographic} from 'ol/proj';
 import "ol/ol.css";
+import {TileWMS} from "ol/source";
 
 function MapComponent(props) {
     const mapRef = useRef(null);
@@ -17,7 +18,18 @@ function MapComponent(props) {
                 layers: [
                     new TileLayer({
                         source: new OSM(),
-                    })
+                    }),
+                    new TileLayer({
+                        source: new TileWMS({
+                            url: 'http://localhost:9004/geoserver/prge/wms?',
+                            params: {
+                                'LAYERS' : 'prge:BUDB_zabrze',
+                                'TILED' : true
+                            },
+                            serverType: 'geoserver',
+                            transition: 0
+                        })
+                    }) //dodac wiecej warstw i wpiac w map component
                 ],
                 view: new View({
                     center: [21, 52],

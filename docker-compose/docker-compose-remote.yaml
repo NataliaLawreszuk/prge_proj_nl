@@ -56,8 +56,14 @@ services:
     ports:
       - '${FASTAPI_PORT}:10000'
 
-# wprowadzic zmienna geoserver port i dodac do kazxego srodowiska na githubie numeracja portow ma byc taka sama jak w postgresie 902 903 904 odpowiednio  dla kazdego srodowiska i dodac w deploy.yml
-
+  nginx:
+    build:
+      context: ..
+      dockerfile: docker/nginx/Dockerfile_local
+    image: 'nginx_prge'
+    container_name: 'nginx_prge'
+    ports:
+      - 8080:80
 
 volumes:
   postgis-data:
