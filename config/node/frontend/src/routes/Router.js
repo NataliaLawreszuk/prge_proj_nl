@@ -1,5 +1,5 @@
 import {createBrowserRouter, createHashRouter} from "react-router-dom"
-import{Home, About, ListOfItems, Map, NewUser, Services} from './LazyImports'
+import{Home, About, ListOfItems, Map, NewUser, Services, Weather} from './LazyImports'
 
 
 const routes = createBrowserRouter([
@@ -26,6 +26,10 @@ const routes = createBrowserRouter([
     {
         path: '/services',
         element: <Services/>
+    },
+    {
+        path: '/weather',
+        element: <Weather/>
     },
     {
         path: '*',

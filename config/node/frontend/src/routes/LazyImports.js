@@ -5,5 +5,5 @@ export const About = lazy(() => import('../pages/About'));
 export const Map = lazy(() => import('../pages/Map'));
 export const ListOfItems = lazy(() => import('../pages/ListOfItems'));
 export const NewUser = lazy(() => import('../pages/NewUser'));
-export const Services = lazy(() => import('../pages/Services'))
-
+export const Services = lazy(() => import('../pages/Services'));
+export const Weather = lazy(() => import('../pages/Weather'));
