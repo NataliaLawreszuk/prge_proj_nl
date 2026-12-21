@@ -23,13 +23,13 @@ function MapComponent(props) {
                         source: new TileWMS({
                             url: 'http://localhost:9004/geoserver/prge/wms?',
                             params: {
-                                'LAYERS' : 'prge:BUDB_zabrze',
+                                'LAYERS' : 'prge:prge_grupa_warstw',
                                 'TILED' : true
                             },
                             serverType: 'geoserver',
                             transition: 0
                         })
-                    }) //dodac wiecej warstw i wpiac w map component
+                    })
                 ],
                 view: new View({
                     center: [21, 52],
