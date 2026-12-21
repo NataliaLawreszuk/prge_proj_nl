@@ -31,39 +31,40 @@ function MapComponent(props) {
                         }),
                         ]
                     }),
-
-                    new TileLayer({
-                        source: new TileWMS({
-                            url: 'http://localhost:9004/geoserver/prge/wms?',
-                            params: {
-                                'LAYERS' : 'prge:prge_grupa_warstw',
-                                'TILED' : true
-                            },
-                            serverType: 'geoserver',
-                            transition: 0
+                    new LayerGroup({
+                        title: 'warstwy WMS',
+                        layers: [ new TileLayer({
+                            title: 'kafelki WMS',
+                            source: new TileWMS({
+                                url: 'http://localhost:9004/geoserver/prge/wms?',
+                                params: {
+                                    'LAYERS': 'prge:prge_grupa_warstw',
+                                    'TILED': true
+                                },
+                                serverType: 'geoserver',
+                                transition: 0 })
+                        }),
+                        ]
+                    }),
+                    new LayerGroup({
+                        title: 'warstwy WFS',
+                        layers: [ new VectorLayer({
+                        title: 'ADMS_WFS',
+                        source: new VectorSource({
+                            format: new GeoJSON(),
+                            url: 'http://localhost:9004/geoserver/prge/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prge%3AOT_ADMS_P&outputFormat=application%2Fjson&srsName=EPSG:4326'
+                        }),
+                        style: new Style({
+                            stroke: new Stroke({
+                                color: '#1b72e1',
+                                width: 2
+                            }),
+                            fill: new Fill({
+                                color: '#30507a'
+                            })
                         })
+                    })]
                     })
-                    // wfs ADMS
-                    // new VectorLayer({
-                    //     title: 'ADMS_WFS',
-                    //     source: new VectorSource({
-                    //         format: new GeoJSON(),
-                    //         url: 'http://localhost:9004/geoserver/prge/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prge%3AOT_ADMS_P&outputFormat=application%2Fjson&srsName=EPSG:4326'
-                    //     }),
-                    //     style: new Style({
-                    //         stroke: new Stroke({
-                    //             color: '#1b72e1',
-                    //             width: 2
-                    //         }),
-                    //         fill: new Fill({
-                    //             color: '#30507a'
-                    //         })
-                    //     })
-
-                    // })
-
-
-
                 ],
                 view: new View({
                     center: [21, 52],
