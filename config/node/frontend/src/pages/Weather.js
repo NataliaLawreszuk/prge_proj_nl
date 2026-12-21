@@ -20,14 +20,15 @@ function Weather() {
 
     return <div>
         <h1>Dane pogodowe</h1>
-        {danePogodowe.map(
-            (item) => { return
-                <div>
-                key = {item.id_stacji}>{item.stacja}
-                </div>
+        <div>
+            {danePogodowe.map(
+                (item) => { return <div> key = {item.id_stacji}>{item.stacja}</div>
             }
         )}
+        </div>
     </div>
 }
+
+//przerobić obsluge tak zeby byl stosowany pojedynczy cardcomponent MUI zawierajacy szaczegolowe dane z naszego endpointu wraz z mozliwoscia wyszukiwania stacji z listy po jej nazwie tak samo jak user
 
 export default Weather

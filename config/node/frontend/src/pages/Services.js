@@ -36,6 +36,15 @@ function Services(props) {
             >
                 New user
             </Button>
+            <Button
+                className='weather__button'
+                component={Link}
+                to="/weather"
+                variant='contained'
+                size='large'
+            >
+                New user
+            </Button>
         </div>
 
 
