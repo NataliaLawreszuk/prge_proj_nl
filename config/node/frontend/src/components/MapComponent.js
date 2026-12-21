@@ -10,6 +10,10 @@ import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
 import GeoJSON from "ol/format/GeoJSON";
 import {Style, Stroke, Fill} from 'ol/style';
+import LayerSwitcher from 'ol-layerswitcher';
+import LayerGroup from "ol/layer/Group";
+import 'ol-layerswitcher/dist/ol-layerswitcher.css'
+import './MapComponent.css'
 
 function MapComponent(props) {
     const mapRef = useRef(null);
@@ -20,38 +24,43 @@ function MapComponent(props) {
             const map = new Map({
                 target: mapRef.current,
                 layers: [
-                    new TileLayer({
-                        source: new OSM(),
-                    }),
-                    // new TileLayer({
-                    //     source: new TileWMS({
-                    //         url: 'http://localhost:9004/geoserver/prge/wms?',
-                    //         params: {
-                    //             'LAYERS' : 'prge:prge_grupa_warstw',
-                    //             'TILED' : true
-                    //         },
-                    //         serverType: 'geoserver',
-                    //         transition: 0
-                    //     })
-                    // }),
-                    // wfs ADMS
-                    new VectorLayer({
-                        title: 'ADMS_WFS',
-                        source: new VectorSource({
-                            format: new GeoJSON(),
-                            url: 'http://localhost:9004/geoserver/prge/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prge%3AOT_ADMS_P&outputFormat=application%2Fjson&srsName=EPSG:4326'
+                    new LayerGroup({
+                        title: 'mapa bazowa OSM',
+                        layers: [new TileLayer({
+                            source: new OSM(),
                         }),
-                        style: new Style({
-                            stroke: new Stroke({
-                                color: '#1b72e1',
-                                width: 2
-                            }),
-                            fill: new Fill({
-                                color: '#30507a'
-                            })
-                        })
+                        ]
+                    }),
 
+                    new TileLayer({
+                        source: new TileWMS({
+                            url: 'http://localhost:9004/geoserver/prge/wms?',
+                            params: {
+                                'LAYERS' : 'prge:prge_grupa_warstw',
+                                'TILED' : true
+                            },
+                            serverType: 'geoserver',
+                            transition: 0
+                        })
                     })
+                    // wfs ADMS
+                    // new VectorLayer({
+                    //     title: 'ADMS_WFS',
+                    //     source: new VectorSource({
+                    //         format: new GeoJSON(),
+                    //         url: 'http://localhost:9004/geoserver/prge/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prge%3AOT_ADMS_P&outputFormat=application%2Fjson&srsName=EPSG:4326'
+                    //     }),
+                    //     style: new Style({
+                    //         stroke: new Stroke({
+                    //             color: '#1b72e1',
+                    //             width: 2
+                    //         }),
+                    //         fill: new Fill({
+                    //             color: '#30507a'
+                    //         })
+                    //     })
+
+                    // })
 
 
 
@@ -60,9 +69,20 @@ function MapComponent(props) {
                     center: [21, 52],
                     zoom: 6,
                 })
-
             });
-            return () => map.setTarget(null)
+
+            const layerSwitcher = new LayerSwitcher({
+                activation: 'click',
+                startActive: true,
+                groupSelectStyle: 'children',
+                reverse: true
+            })
+            map.addControl(layerSwitcher)
+
+            return () => {
+                map.removeControl(LayerSwitcher)
+                map.setTarget(null)
+            }
         }, [])
 
     return (
